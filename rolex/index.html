@@ -1,0 +1,1817 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>ROLEX — Parcours d'Éveil Citoyen</title>
+  <meta name="description" content="Parcours ludique rétro-geek dystopico-politique. De la donnée brute à la sagesse citoyenne. Projet ouaisfieu.">
+  <meta name="theme-color" content="#020617">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Outfit:wght@300;500;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #020617;
+      --bg2: #0a0f1e;
+      --card: rgba(3,7,18,0.97);
+      --accent: #22c55e;
+      --accent2: #38bdf8;
+      --accent3: #f97316;
+      --accent4: #a855f7;
+      --danger: #ef4444;
+      --text: #e5e7eb;
+      --muted: #6b7280;
+      --bright: #f0fdf4;
+      --border: rgba(148,163,184,0.25);
+      --border-glow: rgba(34,197,94,0.4);
+      --font-mono: 'Share Tech Mono', 'Courier New', monospace;
+      --font-body: 'Outfit', system-ui, sans-serif;
+      --radius: 14px;
+      --shadow: 0 20px 60px rgba(0,0,0,0.9);
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      min-height: 100vh;
+      min-height: 100dvh;
+      font-family: var(--font-body);
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ═══ CRT SCANLINE OVERLAY ═══ */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image: repeating-linear-gradient(
+        0deg,
+        rgba(0,255,65,0.03) 0px,
+        transparent 1px,
+        transparent 2px
+      );
+      z-index: 9999;
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse at 20% 0%, rgba(56,189,248,0.15), transparent 50%),
+        radial-gradient(ellipse at 80% 100%, rgba(34,197,94,0.12), transparent 50%);
+      z-index: 0;
+    }
+
+    /* ═══ BOOT SCREEN ═══ */
+    #bootScreen {
+      position: fixed;
+      inset: 0;
+      z-index: 10000;
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      transition: opacity 0.8s ease, visibility 0.8s;
+    }
+    #bootScreen.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+
+    .boot-logo {
+      font-family: var(--font-mono);
+      font-size: 2.4rem;
+      color: var(--accent);
+      text-shadow: 0 0 30px rgba(34,197,94,0.6);
+      letter-spacing: 0.3em;
+      animation: bootPulse 1.5s ease infinite;
+    }
+
+    .boot-line {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--muted);
+      opacity: 0;
+      animation: bootFadeIn 0.3s ease forwards;
+    }
+
+    .boot-bar {
+      width: 200px;
+      height: 3px;
+      background: rgba(34,197,94,0.15);
+      border-radius: 2px;
+      overflow: hidden;
+      margin-top: 12px;
+    }
+    .boot-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      border-radius: 2px;
+      animation: bootLoad 2.5s ease-in-out forwards;
+    }
+
+    @keyframes bootPulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.6; }
+    }
+    @keyframes bootFadeIn {
+      to { opacity: 1; }
+    }
+    @keyframes bootLoad {
+      0% { width: 0%; }
+      60% { width: 72%; }
+      100% { width: 100%; }
+    }
+
+    /* ═══ HEADER ═══ */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      padding: calc(var(--safe-top) + 6px) 12px 6px;
+      background: rgba(2,6,23,0.92);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .h-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .h-logo {
+      width: 38px; height: 38px;
+      border-radius: 10px;
+      padding: 2px;
+      background: conic-gradient(from 180deg, #22c55e, #38bdf8, #f97316, #a855f7, #22c55e);
+      box-shadow: 0 0 20px rgba(56,189,248,0.5);
+      flex-shrink: 0;
+    }
+    .h-logo-inner {
+      width: 100%; height: 100%;
+      border-radius: 8px;
+      background: radial-gradient(circle at 30% 20%, #0f172a, #020617);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      font-weight: 700;
+      color: #bbf7d0;
+      letter-spacing: 0.12em;
+    }
+
+    .h-title {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--text);
+    }
+    .h-sub {
+      font-size: 0.62rem;
+      color: var(--muted);
+      font-family: var(--font-mono);
+    }
+
+    .h-right {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .h-level {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--accent);
+      padding: 2px 8px;
+      border: 1px solid var(--border-glow);
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .btn-nav {
+      width: 32px; height: 32px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text);
+      font-size: 1.1rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s;
+    }
+    .btn-nav:hover, .btn-nav:active {
+      background: rgba(34,197,94,0.12);
+      border-color: var(--accent);
+    }
+
+    /* ═══ PROGRESS BAR ═══ */
+    .progress-track {
+      position: sticky;
+      top: 52px;
+      z-index: 99;
+      height: 3px;
+      background: rgba(15,23,42,0.9);
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), var(--accent2), var(--accent4));
+      transition: width 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: 0 0 12px rgba(34,197,94,0.5);
+    }
+
+    /* ═══ MAIN CONTENT ═══ */
+    main {
+      position: relative;
+      z-index: 1;
+      padding: 12px;
+      padding-bottom: calc(var(--safe-bottom) + 80px);
+      max-width: 540px;
+      margin: 0 auto;
+    }
+
+    /* ═══ SECTOR CARDS ═══ */
+    .sector {
+      margin-bottom: 14px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: var(--card);
+      overflow: hidden;
+      position: relative;
+      transition: all 0.3s;
+      cursor: pointer;
+    }
+    .sector::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .sector:hover::before,
+    .sector:active::before { opacity: 1; }
+
+    .sector.s0::before { background: radial-gradient(circle at 0 0, rgba(34,197,94,0.12), transparent 60%); }
+    .sector.s1::before { background: radial-gradient(circle at 100% 0, rgba(56,189,248,0.12), transparent 60%); }
+    .sector.s2::before { background: radial-gradient(circle at 0 100%, rgba(249,115,22,0.12), transparent 60%); }
+    .sector.s3::before { background: radial-gradient(circle at 50% 0, rgba(168,85,247,0.12), transparent 60%); }
+    .sector.s9a::before { background: radial-gradient(circle at 100% 100%, rgba(239,68,68,0.12), transparent 60%); }
+    .sector.s9b::before { background: radial-gradient(circle at 0 50%, rgba(34,197,94,0.15), transparent 60%); }
+    .sector.s9c::before { background: radial-gradient(circle at 50% 50%, rgba(56,189,248,0.15), transparent 60%); }
+
+    .sector.locked {
+      opacity: 0.45;
+      cursor: not-allowed;
+      filter: grayscale(0.6);
+    }
+    .sector.locked:hover::before { opacity: 0; }
+
+    .sector.completed {
+      border-color: rgba(34,197,94,0.35);
+    }
+
+    .s-header {
+      padding: 12px 14px 10px;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .s-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      flex-shrink: 0;
+      position: relative;
+    }
+    .s0 .s-icon { background: rgba(34,197,94,0.12); border: 1px solid rgba(34,197,94,0.3); }
+    .s1 .s-icon { background: rgba(56,189,248,0.12); border: 1px solid rgba(56,189,248,0.3); }
+    .s2 .s-icon { background: rgba(249,115,22,0.12); border: 1px solid rgba(249,115,22,0.3); }
+    .s3 .s-icon { background: rgba(168,85,247,0.12); border: 1px solid rgba(168,85,247,0.3); }
+    .s9a .s-icon { background: rgba(239,68,68,0.12); border: 1px solid rgba(239,68,68,0.3); }
+    .s9b .s-icon { background: rgba(34,197,94,0.12); border: 1px solid rgba(34,197,94,0.3); }
+    .s9c .s-icon { background: rgba(56,189,248,0.12); border: 1px solid rgba(56,189,248,0.3); }
+
+    .s-info { flex: 1; min-width: 0; }
+
+    .s-tag {
+      font-family: var(--font-mono);
+      font-size: 0.58rem;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      margin-bottom: 2px;
+    }
+    .s0 .s-tag { color: var(--accent); }
+    .s1 .s-tag { color: var(--accent2); }
+    .s2 .s-tag { color: var(--accent3); }
+    .s3 .s-tag { color: var(--accent4); }
+    .s9a .s-tag { color: var(--danger); }
+    .s9b .s-tag { color: var(--accent); }
+    .s9c .s-tag { color: var(--accent2); }
+
+    .s-title {
+      font-size: 1rem;
+      font-weight: 700;
+      line-height: 1.25;
+      margin-bottom: 3px;
+    }
+
+    .s-desc {
+      font-size: 0.76rem;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    .s-footer {
+      padding: 0 14px 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .s-badges {
+      display: flex;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      padding: 2px 7px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    .badge.done {
+      border-color: rgba(34,197,94,0.5);
+      color: var(--accent);
+    }
+    .badge.lock {
+      border-color: rgba(239,68,68,0.3);
+      color: rgba(239,68,68,0.6);
+    }
+
+    .s-arrow {
+      font-size: 1.1rem;
+      color: var(--muted);
+      transition: transform 0.2s;
+    }
+    .sector:hover .s-arrow { transform: translateX(3px); }
+
+    /* ═══ CONNECTING LINES ═══ */
+    .connector {
+      height: 28px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .connector-line {
+      width: 2px;
+      height: 100%;
+      background: linear-gradient(180deg, var(--border), transparent);
+      position: relative;
+    }
+    .connector-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 8px rgba(34,197,94,0.5);
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+    }
+
+    /* ═══ MODAL SYSTEM ═══ */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      background: rgba(0,0,0,0.85);
+      backdrop-filter: blur(8px);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s, visibility 0.3s;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+    .modal-overlay.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 540px;
+      max-height: 92vh;
+      max-height: 92dvh;
+      background: var(--bg2);
+      border-radius: 20px 20px 0 0;
+      border: 1px solid var(--border);
+      border-bottom: none;
+      overflow-y: auto;
+      transform: translateY(100%);
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+      padding-bottom: var(--safe-bottom);
+    }
+    .modal-overlay.open .modal-sheet {
+      transform: translateY(0);
+    }
+
+    .modal-handle {
+      padding: 10px 0 4px;
+      display: flex;
+      justify-content: center;
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      background: var(--bg2);
+    }
+    .modal-handle-bar {
+      width: 36px;
+      height: 4px;
+      border-radius: 2px;
+      background: rgba(148,163,184,0.35);
+    }
+
+    .modal-head {
+      padding: 8px 16px 12px;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .modal-icon {
+      width: 48px; height: 48px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      flex-shrink: 0;
+    }
+
+    .modal-titles { flex: 1; min-width: 0; }
+
+    .modal-tag {
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      margin-bottom: 2px;
+    }
+
+    .modal-title {
+      font-size: 1.2rem;
+      font-weight: 900;
+      line-height: 1.2;
+      margin-bottom: 4px;
+    }
+
+    .modal-subtitle {
+      font-size: 0.78rem;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 30px; height: 30px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--muted);
+      font-size: 1rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 10;
+    }
+
+    .modal-body {
+      padding: 0 16px 20px;
+    }
+
+    /* ═══ MODAL CONTENT BLOCKS ═══ */
+    .m-block {
+      margin-bottom: 14px;
+    }
+
+    .m-block-title {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--muted);
+      margin-bottom: 6px;
+      padding-bottom: 4px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .m-stat-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .m-stat {
+      background: rgba(15,23,42,0.7);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      text-align: center;
+    }
+
+    .m-stat-value {
+      font-family: var(--font-mono);
+      font-size: 1.4rem;
+      font-weight: 700;
+      line-height: 1.1;
+    }
+    .m-stat-value.green { color: var(--accent); }
+    .m-stat-value.blue { color: var(--accent2); }
+    .m-stat-value.orange { color: var(--accent3); }
+    .m-stat-value.purple { color: var(--accent4); }
+    .m-stat-value.red { color: var(--danger); }
+
+    .m-stat-label {
+      font-size: 0.65rem;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .m-text {
+      font-size: 0.82rem;
+      line-height: 1.6;
+      color: var(--text);
+    }
+    .m-text strong {
+      color: var(--accent);
+      font-weight: 700;
+    }
+    .m-text em {
+      color: var(--accent2);
+      font-style: normal;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+    }
+
+    .m-quote {
+      border-left: 3px solid var(--accent4);
+      padding: 8px 12px;
+      background: rgba(168,85,247,0.06);
+      border-radius: 0 8px 8px 0;
+      font-size: 0.78rem;
+      color: #d8b4fe;
+      font-style: italic;
+      line-height: 1.5;
+    }
+    .m-quote-src {
+      display: block;
+      font-style: normal;
+      font-size: 0.65rem;
+      color: var(--muted);
+      margin-top: 4px;
+      font-family: var(--font-mono);
+    }
+
+    .m-checklist {
+      list-style: none;
+    }
+    .m-checklist li {
+      padding: 7px 0;
+      border-bottom: 1px solid rgba(148,163,184,0.08);
+      font-size: 0.8rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      line-height: 1.4;
+    }
+    .m-checklist li::before {
+      content: "▸";
+      color: var(--accent);
+      font-family: var(--font-mono);
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .m-link-card {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      background: rgba(15,23,42,0.7);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      text-decoration: none;
+      color: var(--text);
+      transition: all 0.2s;
+      margin-bottom: 6px;
+    }
+    .m-link-card:hover, .m-link-card:active {
+      border-color: var(--accent);
+      background: rgba(34,197,94,0.06);
+    }
+    .m-link-icon {
+      font-size: 1.3rem;
+      flex-shrink: 0;
+    }
+    .m-link-info { flex: 1; min-width: 0; }
+    .m-link-title { font-size: 0.82rem; font-weight: 600; }
+    .m-link-desc { font-size: 0.66rem; color: var(--muted); font-family: var(--font-mono); }
+    .m-link-arrow { color: var(--muted); font-size: 0.9rem; }
+
+    .m-terminal {
+      background: #000;
+      border: 1px solid rgba(34,197,94,0.3);
+      border-radius: 10px;
+      padding: 12px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--accent);
+      line-height: 1.6;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .m-terminal .cmd { color: var(--accent2); }
+    .m-terminal .warn { color: var(--accent3); }
+    .m-terminal .err { color: var(--danger); }
+    .m-terminal .dim { color: var(--muted); }
+
+    /* ═══ ACTION BUTTONS ═══ */
+    .m-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .btn-action {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      border: none;
+      font-family: var(--font-body);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      text-decoration: none;
+      text-align: center;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, rgba(34,197,94,0.2), rgba(56,189,248,0.15));
+      border: 1px solid var(--accent);
+      color: var(--accent);
+    }
+    .btn-primary:hover { background: rgba(34,197,94,0.25); box-shadow: 0 0 20px rgba(34,197,94,0.2); }
+
+    .btn-secondary {
+      background: rgba(15,23,42,0.6);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    .btn-secondary:hover { border-color: var(--accent2); color: var(--accent2); }
+
+    .btn-danger {
+      background: rgba(239,68,68,0.1);
+      border: 1px solid rgba(239,68,68,0.4);
+      color: var(--danger);
+    }
+
+    /* ═══ BOTTOM NAV ═══ */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 90;
+      background: rgba(2,6,23,0.95);
+      backdrop-filter: blur(20px);
+      border-top: 1px solid var(--border);
+      padding: 6px 8px calc(var(--safe-bottom) + 6px);
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+    }
+
+    .bnav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      padding: 4px 8px;
+      border-radius: 8px;
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-family: var(--font-mono);
+      font-size: 0.54rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      text-decoration: none;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .bnav-item:hover, .bnav-item.active {
+      color: var(--accent);
+    }
+    .bnav-icon { font-size: 1.2rem; }
+
+    /* ═══ GLITCH EFFECT ═══ */
+    @keyframes glitch {
+      0%, 100% { transform: translate(0); }
+      20% { transform: translate(-2px, 1px); }
+      40% { transform: translate(2px, -1px); }
+      60% { transform: translate(-1px, -1px); }
+      80% { transform: translate(1px, 2px); }
+    }
+
+    .glitch-text {
+      animation: glitch 3s ease infinite;
+      animation-delay: 5s;
+    }
+
+    /* ═══ PULSE DOT ═══ */
+    .pulse-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 10px rgba(34,197,94,0.7);
+      animation: pulseDot 2s ease infinite;
+    }
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(0.8); }
+    }
+
+    /* ═══ MAP MODAL EXTRAS ═══ */
+    .map-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 6px;
+    }
+    .map-level {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 10px;
+      background: rgba(15,23,42,0.6);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.2s;
+      text-decoration: none;
+      color: var(--text);
+    }
+    .map-level:hover { border-color: var(--accent); }
+    .map-level-num {
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+      font-weight: 700;
+      width: 28px;
+      text-align: center;
+    }
+    .map-level-info { flex: 1; }
+    .map-level-title { font-size: 0.78rem; font-weight: 600; }
+    .map-level-path { font-family: var(--font-mono); font-size: 0.6rem; color: var(--muted); }
+
+    /* ═══ ABOUT MODAL ═══ */
+    .about-badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .about-badge {
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      padding: 3px 8px;
+      border-radius: 999px;
+      border: 1px solid;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    /* ═══ RESPONSIVE ═══ */
+    @media (min-width: 640px) {
+      .modal-sheet {
+        border-radius: 20px;
+        border-bottom: 1px solid var(--border);
+        margin: 20px;
+        max-height: 85vh;
+      }
+      .modal-overlay {
+        align-items: center;
+      }
+    }
+
+    /* ═══ ANIMATIONS ═══ */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(16px);
+      animation: fadeUp 0.5s ease forwards;
+    }
+    @keyframes fadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══ BOOT SCREEN ═══ -->
+<div id="bootScreen">
+  <div class="boot-logo glitch-text">ROLEX</div>
+  <div class="boot-line" style="animation-delay:0.3s">SYSTÈME CITOYEN v2.0.26</div>
+  <div class="boot-line" style="animation-delay:0.6s">Chargement des modules de dé-sidération...</div>
+  <div class="boot-line" style="animation-delay:1s">Connexion écosystème BROL... <span style="color:#22c55e">OK</span></div>
+  <div class="boot-line" style="animation-delay:1.4s">Vérification intégrité Article 23... <span style="color:#ef4444">VIOLATION DÉTECTÉE</span></div>
+  <div class="boot-line" style="animation-delay:1.8s">Initialisation protocole Fork·Hack·Spread...</div>
+  <div class="boot-bar"><div class="boot-bar-fill"></div></div>
+</div>
+
+<!-- ═══ HEADER ═══ -->
+<header>
+  <div class="h-left">
+    <div class="h-logo">
+      <div class="h-logo-inner">RLX</div>
+    </div>
+    <div>
+      <div class="h-title">ROLEX</div>
+      <div class="h-sub">Parcours d'éveil citoyen</div>
+    </div>
+  </div>
+  <div class="h-right">
+    <span class="h-level" id="levelBadge">SEC·0</span>
+    <button class="btn-nav" onclick="openModal('mapModal')" title="Carte">◎</button>
+    <button class="btn-nav" onclick="openModal('aboutModal')" title="Info">?</button>
+  </div>
+</header>
+
+<!-- ═══ PROGRESS ═══ -->
+<div class="progress-track">
+  <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+</div>
+
+<!-- ═══ MAIN SECTORS ═══ -->
+<main>
+
+  <!-- SECTOR 0 -->
+  <div class="sector s0 fade-up" style="animation-delay:0.1s" onclick="openModal('m0')">
+    <div class="s-header">
+      <div class="s-icon">⚡</div>
+      <div class="s-info">
+        <div class="s-tag">Secteur 0 — /usba/</div>
+        <div class="s-title">Boot Séquence</div>
+        <div class="s-desc">L'allumage. Tu ne sais pas encore ce que tu ne sais pas. C'est normal, tout le monde est passé par là.</div>
+      </div>
+    </div>
+    <div class="s-footer">
+      <div class="s-badges">
+        <span class="badge">DIKW: donnée</span>
+        <span class="badge">éveil</span>
+      </div>
+      <span class="s-arrow">→</span>
+    </div>
+  </div>
+
+  <div class="connector"><div class="connector-line"><div class="connector-dot"></div></div></div>
+
+  <!-- SECTOR 1 -->
+  <div class="sector s1 fade-up" style="animation-delay:0.2s" onclick="openModal('m1')">
+    <div class="s-header">
+      <div class="s-icon">📊</div>
+      <div class="s-info">
+        <div class="s-tag">Secteur 1 — /usba/1/</div>
+        <div class="s-title">Données Brutes</div>
+        <div class="s-desc">Les chiffres qu'ils ne veulent pas que tu connectes. Budget Arizona, projections Bureau du Plan, ce qui arrive vraiment.</div>
+      </div>
+    </div>
+    <div class="s-footer">
+      <div class="s-badges">
+        <span class="badge">DIKW: donnée</span>
+        <span class="badge">chiffres</span>
+      </div>
+      <span class="s-arrow">→</span>
+    </div>
+  </div>
+
+  <div class="connector"><div class="connector-line"><div class="connector-dot"></div></div></div>
+
+  <!-- SECTOR 2 -->
+  <div class="sector s2 fade-up" style="animation-delay:0.3s" onclick="openModal('m2')">
+    <div class="s-header">
+      <div class="s-icon">🔍</div>
+      <div class="s-info">
+        <div class="s-tag">Secteur 2 — /usba/1/2/</div>
+        <div class="s-title">Décryptage Système</div>
+        <div class="s-desc">Particratie, pilarisation, concentration médiatique. Les règles du jeu qu'on ne t'explique jamais.</div>
+      </div>
+    </div>
+    <div class="s-footer">
+      <div class="s-badges">
+        <span class="badge">DIKW: information</span>
+        <span class="badge">système</span>
+      </div>
+      <span class="s-arrow">→</span>
+    </div>
+  </div>
+
+  <div class="connector"><div class="connector-line"><div class="connector-dot"></div></div></div>
+
+  <!-- SECTOR 3 -->
+  <div class="sector s3 fade-up" style="animation-delay:0.4s" onclick="openModal('m3')">
+    <div class="s-header">
+      <div class="s-icon">⚔️</div>
+      <div class="s-info">
+        <div class="s-tag">Secteur 3 — /usba/1/2/3/</div>
+        <div class="s-title">Les Trois Guerres Civiques</div>
+        <div class="s-desc">Guerre du récit. Guerre de la dé-sidération. Guerre juridique. L'architecture stratégique de la résistance démocratique.</div>
+      </div>
+    </div>
+    <div class="s-footer">
+      <div class="s-badges">
+        <span class="badge">DIKW: connaissance</span>
+        <span class="badge">stratégie</span>
+      </div>
+      <span class="s-arrow">→</span>
+    </div>
+  </div>
+
+  <div class="connector"><div class="connector-line"><div class="connector-dot"></div></div></div>
+
+  <!-- SECTOR 9 -->
+  <div class="sector s9a fade-up" style="animation-delay:0.5s" onclick="openModal('m9a')">
+    <div class="s-header">
+      <div class="s-icon">🧠</div>
+      <div class="s-info">
+        <div class="s-tag">Secteur 9 — /usba/1/2/3/9/</div>
+        <div class="s-title">Sagesse Opérationnelle</div>
+        <div class="s-desc">Fork·Hack·Spread. Éducation permanente. Transformer l'indignation passive en capacité d'action éclairée.</div>
+      </div>
+    </div>
+    <div class="s-footer">
+      <div class="s-badges">
+        <span class="badge">DIKW: sagesse</span>
+        <span class="badge">méthode VPA</span>
+      </div>
+      <span class="s-arrow">→</span>
+    </div>
+  </div>
+
+  <div class="connector"><div class="connector-line"><div class="connector-dot"></div></div></div>
+
+  <!-- SECTOR 99 -->
+  <div class="sector s9b fade-up" style="animation-delay:0.6s" onclick="openModal('m9b')">
+    <div class="s-header">
+      <div class="s-icon">🎯</div>
+      <div class="s-info">
+        <div class="s-tag">Secteur 99 — /usba/1/2/3/9/9/</div>
+        <div class="s-title">Activation</div>
+        <div class="s-desc">Choisis ta mission. Scribe, Veilleur ou Hacker. L'intelligence civile ne s'apprend pas — elle se pratique.</div>
+      </div>
+    </div>
+    <div class="s-footer">
+      <div class="s-badges">
+        <span class="badge">mission</span>
+        <span class="badge">OSINT</span>
+      </div>
+      <span class="s-arrow">→</span>
+    </div>
+  </div>
+
+  <div class="connector"><div class="connector-line"><div class="connector-dot"></div></div></div>
+
+  <!-- SECTOR 999 -->
+  <div class="sector s9c fade-up" style="animation-delay:0.7s" onclick="openModal('m9c')">
+    <div class="s-header">
+      <div class="s-icon">📡</div>
+      <div class="s-info">
+        <div class="s-tag">Secteur 999 — /usba/1/2/3/9/9/9/</div>
+        <div class="s-title">Transmission</div>
+        <div class="s-desc">Devenir facilitateur. Former d'autres. L'écosystème se réplique, se forke, se propage. Tu es le réseau.</div>
+      </div>
+    </div>
+    <div class="s-footer">
+      <div class="s-badges">
+        <span class="badge">réplication</span>
+        <span class="badge">CCPLC</span>
+      </div>
+      <span class="s-arrow">→</span>
+    </div>
+  </div>
+
+</main>
+
+<!-- ═══ BOTTOM NAV ═══ -->
+<nav class="bottom-nav">
+  <button class="bnav-item active" onclick="scrollToTop()">
+    <span class="bnav-icon">◉</span>
+    Parcours
+  </button>
+  <button class="bnav-item" onclick="openModal('mapModal')">
+    <span class="bnav-icon">◎</span>
+    Carte
+  </button>
+  <a class="bnav-item" href="https://dl.ouaisfi.eu/usba/" target="_blank" rel="noopener">
+    <span class="bnav-icon">▤</span>
+    BROL
+  </a>
+  <a class="bnav-item" href="https://ouaisfi.eu" target="_blank" rel="noopener">
+    <span class="bnav-icon">◈</span>
+    Hub
+  </a>
+  <button class="bnav-item" onclick="openModal('aboutModal')">
+    <span class="bnav-icon">?</span>
+    Info
+  </button>
+</nav>
+
+
+<!-- ════════════════════════════════════════════ -->
+<!-- ═══ MODALS ════════════════════════════════ -->
+<!-- ════════════════════════════════════════════ -->
+
+<!-- MODAL: SECTOR 0 -->
+<div class="modal-overlay" id="m0">
+  <div class="modal-sheet">
+    <div class="modal-handle"><div class="modal-handle-bar"></div></div>
+    <button class="modal-close" onclick="closeModal('m0')">✕</button>
+    <div class="modal-head">
+      <div class="modal-icon" style="background:rgba(34,197,94,0.12);border:1px solid rgba(34,197,94,0.3)">⚡</div>
+      <div class="modal-titles">
+        <div class="modal-tag" style="color:var(--accent)">Secteur 0 — Boot Séquence</div>
+        <div class="modal-title">L'allumage</div>
+        <div class="modal-subtitle">Tu ne sais pas encore ce que tu ne sais pas. L'impuissance apprise commence ici — et se termine ici.</div>
+      </div>
+    </div>
+    <div class="modal-body">
+
+      <div class="m-block">
+        <div class="m-terminal"><span class="dim">$</span> <span class="cmd">whoami</span>
+citoyen·ne belge — statut: spectateur·rice
+
+<span class="dim">$</span> <span class="cmd">diagnostic --systeme</span>
+<span class="warn">⚠ PARTICRATIE DÉTECTÉE</span>
+<span class="err">✗ Article 23 Constitution — STANDSTILL VIOLÉ</span>
+<span class="err">✗ 9.000+ jugements non exécutés par l'État</span>
+<span class="warn">⚠ Concentration médiatique: 95% presse FR → Rossel+IPM</span>
+<span class="dim">$</span> <span class="cmd">apt install intelligence-civile</span>
+Téléchargement des modules... <span style="color:#22c55e">OK</span>
+<span class="dim">Bienvenue dans le parcours ROLEX.</span></div>
+      </div>
+
+      <div class="m-block">
+        <div class="m-block-title">Ce que tu vas découvrir</div>
+        <ul class="m-checklist">
+          <li>Pourquoi la Belgique fonctionne comme une particratie — pas comme une démocratie</li>
+          <li>Comment 184.000 personnes vont être exclues du chômage d'ici 2027</li>
+          <li>Que l'État belge a 9.000 condamnations non exécutées à son actif</li>
+          <li>Que 95% de la presse francophone appartient à deux groupes</li>
+          <li>Qu'il existe des outils concrets pour reprendre du pouvoir d'agir</li>
+        </ul>
+      </div>
+
+      <div class="m-block">
+        <div class="m-quote">
+          « Ceci n'est pas un jeu, c'est une trousse à outils. »
+          <span class="m-quote-src">— ouaisfieu, Manifeste</span>
+        </div>
+      </div>
+
+      <div class="m-actions">
+        <a href="https://dl.ouaisfi.eu/usba/" target="_blank" class="btn-action btn-primary">
+          ⚡ Accéder au Dashboard BROL (Secteur 0)
+        </a>
+        <button class="btn-action btn-secondary" onclick="closeModal('m0');openModal('m1')">
+          Continuer → Secteur 1
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: SECTOR 1 -->
+<div class="modal-overlay" id="m1">
+  <div class="modal-sheet">
+    <div class="modal-handle"><div class="modal-handle-bar"></div></div>
+    <button class="modal-close" onclick="closeModal('m1')">✕</button>
+    <div class="modal-head">
+      <div class="modal-icon" style="background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.3)">📊</div>
+      <div class="modal-titles">
+        <div class="modal-tag" style="color:var(--accent2)">Secteur 1 — Données Brutes</div>
+        <div class="modal-title">Les chiffres qui tuent</div>
+        <div class="modal-subtitle">Pas les tiens. Ceux du Bureau du Plan, de l'OCDE, du Conseil d'État. Des sources institutionnelles que personne ne connecte.</div>
+      </div>
+    </div>
+    <div class="modal-body">
+
+      <div class="m-block">
+        <div class="m-block-title">Budget Arizona — Projections</div>
+        <div class="m-stat-grid">
+          <div class="m-stat">
+            <div class="m-stat-value red">184K</div>
+            <div class="m-stat-label">Exclusions chômage prévues d'ici 2027</div>
+          </div>
+          <div class="m-stat">
+            <div class="m-stat-value orange">7,9 Mrd€</div>
+            <div class="m-stat-label">Effets retour espérés (non démontrés)</div>
+          </div>
+          <div class="m-stat">
+            <div class="m-stat-value purple">9.000+</div>
+            <div class="m-stat-label">Jugements non exécutés par l'État</div>
+          </div>
+          <div class="m-stat">
+            <div class="m-stat-value blue">240</div>
+            <div class="m-stat-label">ETP manquants dans les CPAS bruxellois</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="m-block">
+        <div class="m-block-title">L'hypothèse fragile</div>
+        <div class="m-text">
+          Le gouvernement Arizona parie que <strong>supprimer des allocations créera de l'emploi</strong>. Aucune étude empirique ne le démontre pour les publics éloignés du marché du travail. Les « effets retour » de 7,9 milliards sont une projection comptable, pas une réalité observée.
+        </div>
+      </div>
+
+      <div class="m-block">
+        <div class="m-block-title">Paris fragiles du gouvernement</div>
+        <ul class="m-checklist">
+          <li>Les effets retour de 7,9 Mrd€ se matérialisent effectivement</li>
+          <li>Le tissu social tient le choc de 184.000 exclusions</li>
+          <li>Les marchés en tension absorbent 100.000 personnes supplémentaires</li>
+          <li>Les CPAS — déjà saturés — absorbent l'afflux sans moyens supplémentaires</li>
+        </ul>
+      </div>
+
+      <div class="m-block">
+        <div class="m-quote">
+          « On ne supprime pas la pauvreté en supprimant les allocations des pauvres. »
+          <span class="m-quote-src">— Analyse ouaisfieu, Budget Arizona</span>
+        </div>
+      </div>
+
+      <div class="m-actions">
+        <a href="https://dl.ouaisfi.eu/usba/1/index.html" target="_blank" class="btn-action btn-primary">
+          📊 Accéder au Secteur 1
+        </a>
+        <button class="btn-action btn-secondary" onclick="closeModal('m1');openModal('m2')">
+          Continuer → Secteur 2
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: SECTOR 2 -->
+<div class="modal-overlay" id="m2">
+  <div class="modal-sheet">
+    <div class="modal-handle"><div class="modal-handle-bar"></div></div>
+    <button class="modal-close" onclick="closeModal('m2')">✕</button>
+    <div class="modal-head">
+      <div class="modal-icon" style="background:rgba(249,115,22,0.12);border:1px solid rgba(249,115,22,0.3)">🔍</div>
+      <div class="modal-titles">
+        <div class="modal-tag" style="color:var(--accent3)">Secteur 2 — Décryptage Système</div>
+        <div class="modal-title">La matrice belge</div>
+        <div class="modal-subtitle">Particratie, pilarisation, consociationalisme. Les mots compliqués qui cachent un système simple : tu votes, ils décident.</div>
+      </div>
+    </div>
+    <div class="modal-body">
+
+      <div class="m-block">
+        <div class="m-block-title">Lexique du système</div>
+        <div class="m-text">
+          <strong>Particratie</strong> — Le pouvoir réel appartient aux partis, pas aux élus ni aux citoyens. Les parlementaires votent selon la ligne du parti dans 98% des cas.<br><br>
+          <strong>Pilarisation</strong> — La société est organisée en « piliers » (chrétien, socialiste, libéral) qui contrôlent écoles, hôpitaux, syndicats et médias. Tu nais dans un pilier, tu y restes.<br><br>
+          <strong>Concentration médiatique</strong> — Fusion Rossel-IPM : 95% de la presse francophone sous deux groupes. RTL-TVI diffuse <em>« Sans boulot : tous fraudeurs ? »</em> — 215 plaintes au CSA.
+        </div>
+      </div>
+
+      <div class="m-block">
+        <div class="m-block-title">Le paradoxe belge</div>
+        <div class="m-terminal"><span class="dim">┌─────────────────────────────┐</span>
+<span class="dim">│</span> <span class="cmd">CONSTITUTION ART. 42</span>        <span class="dim">│</span>
+<span class="dim">│</span> "Les membres du Parlement     <span class="dim">│</span>
+<span class="dim">│</span>  représentent la Nation,       <span class="dim">│</span>
+<span class="dim">│</span>  et non uniquement ceux        <span class="dim">│</span>
+<span class="dim">│</span>  qui les ont élus."            <span class="dim">│</span>
+<span class="dim">├─────────────────────────────┤</span>
+<span class="dim">│</span> <span class="err">RÉALITÉ: discipline de</span>       <span class="dim">│</span>
+<span class="dim">│</span> <span class="err">parti → vote en bloc 98%</span>     <span class="dim">│</span>
+<span class="dim">│</span> <span class="err">du temps. Art. 42 = lettre</span>   <span class="dim">│</span>
+<span class="dim">│</span> <span class="err">morte depuis des décennies.</span>  <span class="dim">│</span>
+<span class="dim">└─────────────────────────────┘</span></div>
+      </div>
+
+      <div class="m-block">
+        <div class="m-quote">
+          « La propagande sociologique perd sa puissance quand on la reconnaît. »
+          <span class="m-quote-src">— Trois Guerres Civiques, ouaisfieu</span>
+        </div>
+      </div>
+
+      <div class="m-actions">
+        <a href="https://dl.ouaisfi.eu/usba/1/2/index.html" target="_blank" class="btn-action btn-primary">
+          🔍 Accéder au Secteur 2
+        </a>
+        <button class="btn-action btn-secondary" onclick="closeModal('m2');openModal('m3')">
+          Continuer → Secteur 3
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: SECTOR 3 -->
+<div class="modal-overlay" id="m3">
+  <div class="modal-sheet">
+    <div class="modal-handle"><div class="modal-handle-bar"></div></div>
+    <button class="modal-close" onclick="closeModal('m3')">✕</button>
+    <div class="modal-head">
+      <div class="modal-icon" style="background:rgba(168,85,247,0.12);border:1px solid rgba(168,85,247,0.3)">⚔️</div>
+      <div class="modal-titles">
+        <div class="modal-tag" style="color:var(--accent4)">Secteur 3 — 三种公民战法</div>
+        <div class="modal-title">Les Trois Guerres Civiques</div>
+        <div class="modal-subtitle">Surveiller, éveiller, contraindre. L'architecture stratégique adaptée des doctrines chinoises — inversée éthiquement.</div>
+      </div>
+    </div>
+    <div class="modal-body">
+
+      <div class="m-block">
+        <div class="m-block-title">Guerre I — Le Récit</div>
+        <div class="m-text">
+          <strong>Opérateur :</strong> La Tête (Analyse politique)<br>
+          <strong>Objectif :</strong> Briser le monopole narratif de la particratie par la preuve ouverte.<br>
+          <strong>Armes :</strong> Contre-récits documentés, lead-dexing, SEO/GEO citoyen, déconstruction analytique systématique.
+        </div>
+      </div>
+
+      <div class="m-block">
+        <div class="m-block-title">Guerre II — La Dé-sidération</div>
+        <div class="m-text">
+          <strong>Opérateur :</strong> Le Corps (Éducation permanente + CCPLC)<br>
+          <strong>Objectif :</strong> Inverser l'impuissance apprise — transformer le spectateur résigné en acteur compétent.<br>
+          <strong>Armes :</strong> Ateliers d'intelligence civile, pyramide DIKW, hackathons citoyens, formation par l'action.
+        </div>
+      </div>
+
+      <div class="m-block">
+        <div class="m-block-title">Guerre III — Le Droit</div>
+        <div class="m-text">
+          <strong>Opérateur :</strong> Les Jambes (Action juridique)<br>
+          <strong>Objectif :</strong> Faire appliquer le droit que l'État viole — contentieux stratégique, saturation judiciaire, pression constitutionnelle.<br>
+          <strong>Armes :</strong> Plaintes CSA, saisines Comité européen des droits sociaux, interpellations communales, OSINT juridique.
+        </div>
+      </div>
+
+      <div class="m-block">
+        <div class="m-terminal"><span class="dim">COMPARATIF STRATÉGIQUE</span>
+
+<span class="cmd">Pékin    :</span> Imposer le récit │ Sidérer │ Tordre le droit
+<span class="warn">Bruxelles:</span> Verrouiller      │ Résigner │ Violer le droit
+<span class="cmd">Civique  :</span> Pluraliser       │ Éveiller │ Faire appliquer
+
+<span class="dim">Même architecture. Éthique inversée.</span></div>
+      </div>
+
+      <div class="m-actions">
+        <a href="https://dl.ouaisfi.eu/usba/1/2/3/index.html" target="_blank" class="btn-action btn-primary">
+          ⚔️ Accéder au Secteur 3
+        </a>
+        <button class="btn-action btn-secondary" onclick="closeModal('m3');openModal('m9a')">
+          Continuer → Secteur 9
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: SECTOR 9 -->
+<div class="modal-overlay" id="m9a">
+  <div class="modal-sheet">
+    <div class="modal-handle"><div class="modal-handle-bar"></div></div>
+    <button class="modal-close" onclick="closeModal('m9a')">✕</button>
+    <div class="modal-head">
+      <div class="modal-icon" style="background:rgba(239,68,68,0.12);border:1px solid rgba(239,68,68,0.3)">🧠</div>
+      <div class="modal-titles">
+        <div class="modal-tag" style="color:var(--danger)">Secteur 9 — Sagesse Opérationnelle</div>
+        <div class="modal-title">Fork · Hack · Spread</div>
+        <div class="modal-subtitle">La méthode. De la donnée brute à la capacité d'action. La pyramide DIKW comme parcours d'émancipation.</div>
+      </div>
+    </div>
+    <div class="modal-body">
+
+      <div class="m-block">
+        <div class="m-block-title">Pyramide DIKW appliquée</div>
+        <div class="m-stat-grid">
+          <div class="m-stat">
+            <div class="m-stat-value blue">D</div>
+            <div class="m-stat-label">DONNÉES — Chiffres bruts, rapports, open data</div>
+          </div>
+          <div class="m-stat">
+            <div class="m-stat-value orange">I</div>
+            <div class="m-stat-label">INFORMATION — Contexte, liens, décryptage</div>
+          </div>
+          <div class="m-stat">
+            <div class="m-stat-value purple">K</div>
+            <div class="m-stat-label">CONNAISSANCE — Analyse, stratégie, doctrine</div>
+          </div>
+          <div class="m-stat">
+            <div class="m-stat-value green">W</div>
+            <div class="m-stat-label">SAGESSE — Capacité d'action autonome</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="m-block">
+        <div class="m-block-title">Méthode VPA — Voir · Penser · Agir</div>
+        <div class="m-text">
+          <strong>VOIR</strong> — Observer le système sans filtre partisan. Sourcer chaque affirmation. Vérifier chaque chiffre.<br><br>
+          <strong>PENSER</strong> — Connecter les données. Identifier les mécanismes. Distinguer la propagande sociologique du fait vérifiable.<br><br>
+          <strong>AGIR</strong> — Produire. Publier. Former. Interpeller. Chaque interaction doit faire monter l'utilisateur dans la pyramide DIKW.
+        </div>
+      </div>
+
+      <div class="m-block">
+        <div class="m-block-title">Principes non-négociables</div>
+        <ul class="m-checklist">
+          <li>Tout contre-récit doit être plus rigoureusement sourcé que le récit qu'il combat</li>
+          <li>Zéro tracking, zéro cookie, zéro capitalisme de surveillance</li>
+          <li>Open source, forkable, réplicable — même par qui combat le projet</li>
+          <li>29€/mois maximum — la contrainte produit la résilience</li>
+          <li>Licence CC BY-NC — distribution et adaptation libres</li>
+        </ul>
+      </div>
+
+      <div class="m-actions">
+        <a href="https://dl.ouaisfi.eu/usba/1/2/3/9/index.html" target="_blank" class="btn-action btn-primary">
+          🧠 Accéder au Secteur 9
+        </a>
+        <button class="btn-action btn-secondary" onclick="closeModal('m9a');openModal('m9b')">
+          Continuer → Secteur 99
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: SECTOR 99 -->
+<div class="modal-overlay" id="m9b">
+  <div class="modal-sheet">
+    <div class="modal-handle"><div class="modal-handle-bar"></div></div>
+    <button class="modal-close" onclick="closeModal('m9b')">✕</button>
+    <div class="modal-head">
+      <div class="modal-icon" style="background:rgba(34,197,94,0.12);border:1px solid rgba(34,197,94,0.3)">🎯</div>
+      <div class="modal-titles">
+        <div class="modal-tag" style="color:var(--accent)">Secteur 99 — Activation</div>
+        <div class="modal-title">Choisis ta mission</div>
+        <div class="modal-subtitle">L'intelligence civile ne s'apprend pas dans un PDF. Elle se pratique sur le terrain, avec des outils concrets.</div>
+      </div>
+    </div>
+    <div class="modal-body">
+
+      <div class="m-block">
+        <div class="m-block-title">Parcours d'activation</div>
+
+        <a href="https://dl.ouaisfi.eu/usba/1/2/3/9/9/index.html" target="_blank" class="m-link-card">
+          <div class="m-link-icon">✏️</div>
+          <div class="m-link-info">
+            <div class="m-link-title">SOLO — Le Scribe</div>
+            <div class="m-link-desc">Écrire un texte, le transformer en Markdown, le publier sur un site statique. Livrable : une URL unique, une voix libre.</div>
+          </div>
+          <div class="m-link-arrow">→</div>
+        </a>
+
+        <a href="https://dl.ouaisfi.eu/usba/1/2/3/9/9/index.html" target="_blank" class="m-link-card">
+          <div class="m-link-icon">👁️</div>
+          <div class="m-link-info">
+            <div class="m-link-title">CELLULE — Le Veilleur</div>
+            <div class="m-link-desc">Lancer une veille citoyenne locale. Surveiller un conseil communal. Outils : Wikis, Etherpad, Nextcloud.</div>
+          </div>
+          <div class="m-link-arrow">→</div>
+        </a>
+
+        <a href="https://dl.ouaisfi.eu/usba/1/2/3/9/9/index.html" target="_blank" class="m-link-card">
+          <div class="m-link-icon">🕸️</div>
+          <div class="m-link-info">
+            <div class="m-link-title">AUDIT — Le Hacker</div>
+            <div class="m-link-desc">Cartographier les risques systémiques d'une organisation. Outils : grille DICS, analyse de réseaux NYXO.</div>
+          </div>
+          <div class="m-link-arrow">→</div>
+        </a>
+      </div>
+
+      <div class="m-block">
+        <div class="m-block-title">Outils disponibles</div>
+        <ul class="m-checklist">
+          <li>OSINT citoyen — recherche en sources ouvertes sur données publiques belges</li>
+          <li>Lecture budgétaire — décoder un budget communal, régional, fédéral</li>
+          <li>Analyse de vote — suivre les votes nominatifs des parlementaires</li>
+          <li>Cartographie collaborative — OpenStreetMap + balades urbaines</li>
+          <li>Hackathons de données — exploiter l'open data ensemble</li>
+        </ul>
+      </div>
+
+      <div class="m-actions">
+        <a href="https://dl.ouaisfi.eu/usba/1/2/3/9/9/index.html" target="_blank" class="btn-action btn-primary">
+          🎯 Accéder au Secteur 99
+        </a>
+        <button class="btn-action btn-secondary" onclick="closeModal('m9b');openModal('m9c')">
+          Continuer → Secteur 999
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: SECTOR 999 -->
+<div class="modal-overlay" id="m9c">
+  <div class="modal-sheet">
+    <div class="modal-handle"><div class="modal-handle-bar"></div></div>
+    <button class="modal-close" onclick="closeModal('m9c')">✕</button>
+    <div class="modal-head">
+      <div class="modal-icon" style="background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.3)">📡</div>
+      <div class="modal-titles">
+        <div class="modal-tag" style="color:var(--accent2)">Secteur 999 — Transmission</div>
+        <div class="modal-title">Tu es le réseau</div>
+        <div class="modal-subtitle">L'écosystème se réplique. Fork le projet, forme d'autres citoyens, fais essaimer l'intelligence civile.</div>
+      </div>
+    </div>
+    <div class="modal-body">
+
+      <div class="m-block">
+        <div class="m-block-title">Fork · Hack · Spread</div>
+        <div class="m-terminal"><span class="cmd">FORK</span>   → Copier le projet, l'adapter à ton contexte
+<span class="cmd">HACK</span>   → Le modifier, l'améliorer, le personnaliser
+<span class="cmd">SPREAD</span> → Le distribuer, former d'autres, essaimer
+
+<span class="dim">Licence: CC BY-NC</span>
+<span class="dim">Infrastructure: Sites statiques, coût 0€</span>
+<span class="dim">Surface d'attaque: nulle (pas de serveur)</span>
+<span class="dim">Censurable: non (GitHub Pages + miroirs)</span></div>
+      </div>
+
+      <div class="m-block">
+        <div class="m-block-title">L'écosystème complet</div>
+
+        <a href="https://ouaisfi.eu" target="_blank" class="m-link-card">
+          <div class="m-link-icon">🏠</div>
+          <div class="m-link-info">
+            <div class="m-link-title">ouaisfi.eu — Le Hub</div>
+            <div class="m-link-desc">Portail principal du projet</div>
+          </div>
+          <div class="m-link-arrow">→</div>
+        </a>
+
+        <a href="https://ouaisfieu.github.io/tech/" target="_blank" class="m-link-card">
+          <div class="m-link-icon">📚</div>
+          <div class="m-link-info">
+            <div class="m-link-title">DOCTech — Pseudoscience sociale</div>
+            <div class="m-link-desc">Notes, recherches et concepts-clés</div>
+          </div>
+          <div class="m-link-arrow">→</div>
+        </a>
+
+        <a href="https://dl.ouaisfi.eu/usba/" target="_blank" class="m-link-card">
+          <div class="m-link-icon">▤</div>
+          <div class="m-link-info">
+            <div class="m-link-title">BROL 2.0 — Dashboard central</div>
+            <div class="m-link-desc">Tous les modules, outils et pages</div>
+          </div>
+          <div class="m-link-arrow">→</div>
+        </a>
+
+        <a href="https://ouaisfieu.github.io/tech/ccplc/" target="_blank" class="m-link-card">
+          <div class="m-link-icon">✊</div>
+          <div class="m-link-info">
+            <div class="m-link-title">CCPLC — Le Collectif</div>
+            <div class="m-link-desc">Collectif Citoyen pour la Participation Libre & Consciente</div>
+          </div>
+          <div class="m-link-arrow">→</div>
+        </a>
+      </div>
+
+      <div class="m-block">
+        <div class="m-quote">
+          « Tout contre-récit doit être plus rigoureusement sourcé que le récit qu'il combat. Tout outil doit être forkable, même par qui nous combat. »
+          <span class="m-quote-src">— Doctrine ouaisfieu, Règle de vérifiabilité</span>
+        </div>
+      </div>
+
+      <div class="m-block">
+        <div class="m-stat-grid">
+          <div class="m-stat">
+            <div class="m-stat-value green">70+</div>
+            <div class="m-stat-label">Dossiers & analyses produits</div>
+          </div>
+          <div class="m-stat">
+            <div class="m-stat-value blue">29€</div>
+            <div class="m-stat-label">Budget mensuel total</div>
+          </div>
+          <div class="m-stat">
+            <div class="m-stat-value orange">11</div>
+            <div class="m-stat-label">Plateformes interconnectées</div>
+          </div>
+          <div class="m-stat">
+            <div class="m-stat-value purple">0€</div>
+            <div class="m-stat-label">Tracking / pub / surveillance</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="m-actions">
+        <a href="https://dl.ouaisfi.eu/usba/1/2/3/9/9/9/" target="_blank" class="btn-action btn-primary">
+          📡 Accéder au Secteur 999
+        </a>
+        <a href="https://github.com/ouaisfieu" target="_blank" class="btn-action btn-danger">
+          ⑂ Fork le projet sur GitHub
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: MAP -->
+<div class="modal-overlay" id="mapModal">
+  <div class="modal-sheet">
+    <div class="modal-handle"><div class="modal-handle-bar"></div></div>
+    <button class="modal-close" onclick="closeModal('mapModal')">✕</button>
+    <div class="modal-head">
+      <div class="modal-icon" style="background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.3)">◎</div>
+      <div class="modal-titles">
+        <div class="modal-tag" style="color:var(--accent2)">Navigation</div>
+        <div class="modal-title">Carte de l'écosystème</div>
+        <div class="modal-subtitle">7 secteurs. De la donnée brute à la transmission. Chaque palier correspond à un niveau de profondeur dans l'arborescence BROL.</div>
+      </div>
+    </div>
+    <div class="modal-body">
+      <div class="m-block">
+        <div class="map-grid">
+          <a class="map-level" href="https://dl.ouaisfi.eu/usba/" target="_blank">
+            <div class="map-level-num" style="color:var(--accent)">0</div>
+            <div class="map-level-info">
+              <div class="map-level-title">⚡ Boot Séquence</div>
+              <div class="map-level-path">/usba/</div>
+            </div>
+          </a>
+          <a class="map-level" href="https://dl.ouaisfi.eu/usba/1/index.html" target="_blank">
+            <div class="map-level-num" style="color:var(--accent2)">1</div>
+            <div class="map-level-info">
+              <div class="map-level-title">📊 Données Brutes</div>
+              <div class="map-level-path">/usba/1/</div>
+            </div>
+          </a>
+          <a class="map-level" href="https://dl.ouaisfi.eu/usba/1/2/index.html" target="_blank">
+            <div class="map-level-num" style="color:var(--accent3)">2</div>
+            <div class="map-level-info">
+              <div class="map-level-title">🔍 Décryptage Système</div>
+              <div class="map-level-path">/usba/1/2/</div>
+            </div>
+          </a>
+          <a class="map-level" href="https://dl.ouaisfi.eu/usba/1/2/3/index.html" target="_blank">
+            <div class="map-level-num" style="color:var(--accent4)">3</div>
+            <div class="map-level-info">
+              <div class="map-level-title">⚔️ Trois Guerres Civiques</div>
+              <div class="map-level-path">/usba/1/2/3/</div>
+            </div>
+          </a>
+          <a class="map-level" href="https://dl.ouaisfi.eu/usba/1/2/3/9/index.html" target="_blank">
+            <div class="map-level-num" style="color:var(--danger)">9</div>
+            <div class="map-level-info">
+              <div class="map-level-title">🧠 Sagesse Opérationnelle</div>
+              <div class="map-level-path">/usba/1/2/3/9/</div>
+            </div>
+          </a>
+          <a class="map-level" href="https://dl.ouaisfi.eu/usba/1/2/3/9/9/index.html" target="_blank">
+            <div class="map-level-num" style="color:var(--accent)">99</div>
+            <div class="map-level-info">
+              <div class="map-level-title">🎯 Activation</div>
+              <div class="map-level-path">/usba/1/2/3/9/9/</div>
+            </div>
+          </a>
+          <a class="map-level" href="https://dl.ouaisfi.eu/usba/1/2/3/9/9/9/" target="_blank">
+            <div class="map-level-num" style="color:var(--accent2)">999</div>
+            <div class="map-level-info">
+              <div class="map-level-title">📡 Transmission</div>
+              <div class="map-level-path">/usba/1/2/3/9/9/9/</div>
+            </div>
+          </a>
+        </div>
+      </div>
+
+      <div class="m-block">
+        <div class="m-block-title">Liens rapides</div>
+        <a href="https://dl.ouaisfi.eu/usba/" target="_blank" class="m-link-card">
+          <div class="m-link-icon">▤</div>
+          <div class="m-link-info">
+            <div class="m-link-title">Dashboard BROL 2.0</div>
+            <div class="m-link-desc">Le dashboard central de l'écosystème</div>
+          </div>
+          <div class="m-link-arrow">→</div>
+        </a>
+        <a href="https://ouaisfi.eu" target="_blank" class="m-link-card">
+          <div class="m-link-icon">🏠</div>
+          <div class="m-link-info">
+            <div class="m-link-title">ouaisfi.eu</div>
+            <div class="m-link-desc">Le hub principal du projet</div>
+          </div>
+          <div class="m-link-arrow">→</div>
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: ABOUT -->
+<div class="modal-overlay" id="aboutModal">
+  <div class="modal-sheet">
+    <div class="modal-handle"><div class="modal-handle-bar"></div></div>
+    <button class="modal-close" onclick="closeModal('aboutModal')">✕</button>
+    <div class="modal-head">
+      <div class="modal-icon" style="background:rgba(168,85,247,0.12);border:1px solid rgba(168,85,247,0.3)">?</div>
+      <div class="modal-titles">
+        <div class="modal-tag" style="color:var(--accent4)">À propos</div>
+        <div class="modal-title">ROLEX</div>
+        <div class="modal-subtitle">Parcours d'Éveil Citoyen — Projet ouaisfieu</div>
+      </div>
+    </div>
+    <div class="modal-body">
+
+      <div class="m-block">
+        <div class="about-badge-row">
+          <span class="about-badge" style="border-color:var(--accent);color:var(--accent)">PWA</span>
+          <span class="about-badge" style="border-color:var(--accent2);color:var(--accent2)">Mobile First</span>
+          <span class="about-badge" style="border-color:var(--accent3);color:var(--accent3)">Zero Tracking</span>
+          <span class="about-badge" style="border-color:var(--accent4);color:var(--accent4)">Open Source</span>
+          <span class="about-badge" style="border-color:var(--danger);color:var(--danger)">CC BY-NC</span>
+        </div>
+      </div>
+
+      <div class="m-block">
+        <div class="m-text">
+          <strong>ROLEX</strong> est un parcours ludique rétro-geek électro-punk dystopico-politique. Il cartographie l'écosystème ouaisfieu en 7 secteurs correspondant aux 7 niveaux de profondeur du dashboard BROL.<br><br>
+          Le parcours suit la pyramide <strong>DIKW</strong> (Données → Information → Connaissance → Sagesse) pour transformer l'indignation passive en capacité d'action éclairée.<br><br>
+          <strong>Aucune donnée collectée.</strong> Pas de cookie. Pas de tracker. Pas de pub. Le code source est ouvert et forkable. L'infrastructure est statique et ne peut être ni censurée ni piratée.<br><br>
+          <em>Budget total de l'écosystème : 29€/mois.</em>
+        </div>
+      </div>
+
+      <div class="m-block">
+        <div class="m-block-title">Crédits & licence</div>
+        <div class="m-text">
+          Projet <strong>ouaisfieu</strong> — contre-institution numérique belge<br>
+          Collectif CCPLC — Participation Libre & Consciente<br>
+          Licence CC BY-NC — Fork·Hack·Spread<br>
+          Hébergement : GitHub Pages — yannkeep.github.io/reaven/rolex/
+        </div>
+      </div>
+
+      <div class="m-actions">
+        <a href="https://ouaisfi.eu" target="_blank" class="btn-action btn-primary">
+          🏠 Visiter ouaisfi.eu
+        </a>
+        <a href="https://github.com/ouaisfieu" target="_blank" class="btn-action btn-secondary">
+          ⑂ GitHub — Fork le projet
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<script>
+  // ═══ BOOT SEQUENCE ═══
+  setTimeout(() => {
+    document.getElementById('bootScreen').classList.add('hidden');
+  }, 3000);
+
+  // ═══ MODALS ═══
+  function openModal(id) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeModal(id) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  // Close on overlay click
+  document.querySelectorAll('.modal-overlay').forEach(overlay => {
+    overlay.addEventListener('click', (e) => {
+      if (e.target === overlay) {
+        overlay.classList.remove('open');
+        document.body.style.overflow = '';
+      }
+    });
+  });
+
+  // Close on Escape
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      document.querySelectorAll('.modal-overlay.open').forEach(m => {
+        m.classList.remove('open');
+      });
+      document.body.style.overflow = '';
+    }
+  });
+
+  // ═══ SCROLL PROGRESS ═══
+  function updateProgress() {
+    const scrollTop = window.scrollY;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = docHeight > 0 ? Math.min((scrollTop / docHeight) * 100, 100) : 0;
+    document.getElementById('progressFill').style.width = pct + '%';
+
+    // Update level badge based on scroll position
+    const sectors = document.querySelectorAll('.sector');
+    let currentLevel = 'SEC·0';
+    const levels = ['SEC·0', 'SEC·1', 'SEC·2', 'SEC·3', 'SEC·9', 'SEC·99', 'SEC·999'];
+    sectors.forEach((s, i) => {
+      const rect = s.getBoundingClientRect();
+      if (rect.top < window.innerHeight * 0.5) {
+        currentLevel = levels[i] || currentLevel;
+      }
+    });
+    document.getElementById('levelBadge').textContent = currentLevel;
+  }
+
+  window.addEventListener('scroll', updateProgress, { passive: true });
+
+  function scrollToTop() {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // ═══ SWIPE DOWN TO CLOSE MODAL ═══
+  let touchStartY = 0;
+  document.querySelectorAll('.modal-sheet').forEach(sheet => {
+    sheet.addEventListener('touchstart', (e) => {
+      touchStartY = e.touches[0].clientY;
+    }, { passive: true });
+
+    sheet.addEventListener('touchend', (e) => {
+      const diff = e.changedTouches[0].clientY - touchStartY;
+      if (diff > 100 && sheet.scrollTop <= 0) {
+        const overlay = sheet.closest('.modal-overlay');
+        if (overlay) {
+          overlay.classList.remove('open');
+          document.body.style.overflow = '';
+        }
+      }
+    }, { passive: true });
+  });
+
+  // ═══ SERVICE WORKER ═══
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('sw.js').catch(() => {});
+  }
+</script>
+
+</body>
+</html>

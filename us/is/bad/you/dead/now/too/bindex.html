@@ -1,0 +1,1110 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Babel'Zwanze — Kit d'inclusion numérique open source, offline-first, low-tech. Réappropriez-vous le numérique de A à Z.">
+<meta name="keywords" content="inclusion numérique, digital inclusion, open source, low-tech, offline, formation, EPN, fracture numérique">
+<meta name="author" content="CCPLC × Claude">
+<meta property="og:title" content="Babel'Zwanze — Digital Inclusion Toolkit">
+<meta property="og:description" content="Kit d'inclusion numérique open source, offline-first, low-tech">
+<meta property="og:type" content="website">
+<title>Babel'Zwanze — Digital Inclusion Toolkit</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌐</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #06070a;
+  --bg-card: #0c0d12;
+  --bg-panel: #101117;
+  --border: #1a1d2a;
+  --border-active: #2a3045;
+  --text: #e8eaef;
+  --text-muted: #8b8fa8;
+  --text-dim: #5a5d70;
+  --mint: #7cffc4;
+  --mint-dim: #4a9973;
+  --mint-glow: rgba(124,255,196,0.4);
+  --lilas: #cbb7ff;
+  --lilas-dim: #8a7ab3;
+  --lilas-glow: rgba(203,183,255,0.3);
+  --coral: #ff7b7b;
+  --gold: #ffd93d;
+  --cyan: #7bffff;
+  --radius: 12px;
+  --radius-sm: 8px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+::selection { background: var(--mint); color: var(--bg); }
+
+.container { max-width: 1200px; margin: 0 auto; padding: 0 1.5rem; }
+
+/* ═══════════════════════════════════════
+   NAV
+   ═══════════════════════════════════════ */
+nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  padding: 1rem 0;
+  background: rgba(6,7,10,0.8);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid transparent;
+  transition: all 0.3s;
+}
+
+nav.scrolled {
+  border-color: var(--border);
+  box-shadow: 0 4px 30px rgba(0,0,0,0.3);
+}
+
+.nav-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  text-decoration: none;
+}
+
+.nav-logo-icon {
+  font-size: 1.5rem;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--mint), var(--lilas));
+  border-radius: 10px;
+}
+
+.nav-logo-text {
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 800;
+  font-size: 1.1rem;
+  background: linear-gradient(135deg, var(--mint), var(--lilas));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.nav-links {
+  display: flex;
+  gap: 2rem;
+}
+
+.nav-links a {
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 0.9rem;
+  transition: color 0.3s;
+}
+
+.nav-links a:hover { color: var(--mint); }
+
+.nav-cta {
+  padding: 0.6rem 1.2rem;
+  background: linear-gradient(135deg, var(--mint), var(--lilas));
+  color: var(--bg);
+  text-decoration: none;
+  border-radius: 25px;
+  font-weight: 600;
+  font-size: 0.85rem;
+  transition: all 0.3s;
+}
+
+.nav-cta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 20px var(--mint-glow);
+}
+
+/* ═══════════════════════════════════════
+   HERO
+   ═══════════════════════════════════════ */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  padding-top: 80px;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background: 
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(124,255,196,0.12), transparent),
+    radial-gradient(ellipse 60% 40% at 90% 80%, rgba(203,183,255,0.08), transparent),
+    radial-gradient(ellipse 40% 30% at 10% 60%, rgba(255,123,123,0.05), transparent);
+  pointer-events: none;
+}
+
+.hero-grid {
+  position: absolute;
+  inset: 0;
+  background-image: 
+    linear-gradient(rgba(124,255,196,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(124,255,196,0.03) 1px, transparent 1px);
+  background-size: 50px 50px;
+  mask-image: radial-gradient(ellipse 80% 60% at 50% 40%, black, transparent);
+  pointer-events: none;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 10;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: center;
+}
+
+.hero-text { max-width: 600px; }
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.5rem 1rem;
+  background: rgba(124,255,196,0.1);
+  border: 1px solid rgba(124,255,196,0.2);
+  border-radius: 25px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  color: var(--mint);
+  margin-bottom: 1.5rem;
+}
+
+.hero-badge .dot {
+  width: 8px;
+  height: 8px;
+  background: var(--mint);
+  border-radius: 50%;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+.hero-title {
+  font-size: clamp(2.5rem, 6vw, 4rem);
+  font-weight: 700;
+  line-height: 1.1;
+  margin-bottom: 1.5rem;
+}
+
+.hero-title .line1 { display: block; }
+.hero-title .line2 {
+  display: block;
+  background: linear-gradient(135deg, var(--mint), var(--lilas));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero-sub {
+  font-size: 1.15rem;
+  color: var(--text-muted);
+  margin-bottom: 2rem;
+  max-width: 500px;
+}
+
+.hero-btns {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.9rem 1.8rem;
+  border-radius: 30px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-decoration: none;
+  transition: all 0.3s;
+  cursor: pointer;
+  border: none;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--mint), var(--lilas));
+  color: var(--bg);
+}
+
+.btn-primary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 30px var(--mint-glow);
+}
+
+.btn-outline {
+  background: transparent;
+  border: 2px solid var(--border);
+  color: var(--text);
+}
+
+.btn-outline:hover {
+  border-color: var(--mint);
+  color: var(--mint);
+}
+
+.hero-visual {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.hero-card-stack {
+  position: relative;
+  width: 350px;
+  height: 400px;
+}
+
+.hero-card {
+  position: absolute;
+  width: 300px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.hero-card:nth-child(1) {
+  top: 0;
+  left: 0;
+  z-index: 3;
+  transform: rotate(-3deg);
+}
+
+.hero-card:nth-child(2) {
+  top: 30px;
+  left: 30px;
+  z-index: 2;
+  transform: rotate(2deg);
+  opacity: 0.8;
+}
+
+.hero-card:nth-child(3) {
+  top: 60px;
+  left: 60px;
+  z-index: 1;
+  transform: rotate(-1deg);
+  opacity: 0.6;
+}
+
+.hero-card-stack:hover .hero-card:nth-child(1) { transform: rotate(0deg) translateY(-10px); }
+.hero-card-stack:hover .hero-card:nth-child(2) { transform: rotate(0deg) translateX(20px); opacity: 1; }
+.hero-card-stack:hover .hero-card:nth-child(3) { transform: rotate(0deg) translateX(40px) translateY(10px); opacity: 1; }
+
+.card-tag {
+  display: inline-block;
+  padding: 0.3rem 0.7rem;
+  background: rgba(124,255,196,0.15);
+  border-radius: 15px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.65rem;
+  color: var(--mint);
+  margin-bottom: 0.8rem;
+}
+
+.card-title {
+  font-size: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.card-desc {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+/* ═══════════════════════════════════════
+   FEATURES
+   ═══════════════════════════════════════ */
+.features {
+  padding: 6rem 0;
+  background: var(--bg-card);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 4rem;
+}
+
+.section-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  color: var(--mint);
+  letter-spacing: 0.15em;
+  margin-bottom: 0.5rem;
+}
+
+.section-title {
+  font-size: clamp(1.8rem, 4vw, 2.5rem);
+  font-weight: 700;
+}
+
+.section-title span {
+  background: linear-gradient(135deg, var(--mint), var(--lilas));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+.feature-card {
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 2rem;
+  transition: all 0.3s;
+}
+
+.feature-card:hover {
+  border-color: var(--mint-dim);
+  transform: translateY(-5px);
+}
+
+.feature-icon {
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+}
+
+.feature-card h3 {
+  font-size: 1.1rem;
+  margin-bottom: 0.5rem;
+}
+
+.feature-card p {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+/* ═══════════════════════════════════════
+   DEMO SECTIONS
+   ═══════════════════════════════════════ */
+.demos {
+  padding: 6rem 0;
+}
+
+.demo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: 2rem;
+}
+
+.demo-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  transition: all 0.3s;
+}
+
+.demo-card:hover {
+  border-color: var(--mint-dim);
+  transform: translateY(-5px);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+}
+
+.demo-preview {
+  height: 200px;
+  background: var(--bg-panel);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 4rem;
+  border-bottom: 1px solid var(--border);
+  position: relative;
+  overflow: hidden;
+}
+
+.demo-preview::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(124,255,196,0.05), rgba(203,183,255,0.05));
+}
+
+.demo-content {
+  padding: 1.5rem;
+}
+
+.demo-tag {
+  display: inline-block;
+  padding: 0.3rem 0.7rem;
+  border-radius: 15px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.65rem;
+  margin-bottom: 0.8rem;
+}
+
+.demo-tag.main { background: rgba(124,255,196,0.15); color: var(--mint); }
+.demo-tag.method { background: rgba(203,183,255,0.15); color: var(--lilas); }
+.demo-tag.docs { background: rgba(255,217,61,0.15); color: var(--gold); }
+.demo-tag.ai { background: rgba(255,123,123,0.15); color: var(--coral); }
+
+.demo-card h3 {
+  font-size: 1.2rem;
+  margin-bottom: 0.5rem;
+}
+
+.demo-card p {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  margin-bottom: 1rem;
+}
+
+.demo-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--mint);
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: all 0.3s;
+}
+
+.demo-link:hover {
+  gap: 0.8rem;
+}
+
+/* ═══════════════════════════════════════
+   STATS
+   ═══════════════════════════════════════ */
+.stats {
+  padding: 4rem 0;
+  background: var(--bg-card);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 2rem;
+  text-align: center;
+}
+
+.stat-item {}
+
+.stat-value {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 2.5rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, var(--mint), var(--lilas));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.stat-label {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-top: 0.3rem;
+}
+
+/* ═══════════════════════════════════════
+   PRINCIPLES
+   ═══════════════════════════════════════ */
+.principles {
+  padding: 6rem 0;
+}
+
+.principles-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1rem;
+}
+
+.principle {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 1.5rem;
+  text-align: center;
+  transition: all 0.3s;
+}
+
+.principle:hover {
+  border-color: var(--mint-dim);
+}
+
+.principle-icon {
+  font-size: 2rem;
+  margin-bottom: 0.8rem;
+}
+
+.principle h4 {
+  font-size: 0.9rem;
+  margin-bottom: 0.3rem;
+}
+
+.principle p {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+/* ═══════════════════════════════════════
+   CTA
+   ═══════════════════════════════════════ */
+.cta {
+  padding: 6rem 0;
+  text-align: center;
+  background: 
+    radial-gradient(ellipse 60% 50% at 50% 100%, rgba(124,255,196,0.08), transparent),
+    var(--bg-card);
+  border-top: 1px solid var(--border);
+}
+
+.cta-box {
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 3rem;
+  background: var(--bg-panel);
+  border: 1px solid var(--mint-dim);
+  border-radius: var(--radius);
+}
+
+.cta h2 {
+  font-size: 1.8rem;
+  margin-bottom: 1rem;
+}
+
+.cta p {
+  color: var(--text-muted);
+  margin-bottom: 2rem;
+}
+
+.cta-btns {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* ═══════════════════════════════════════
+   FOOTER
+   ═══════════════════════════════════════ */
+footer {
+  padding: 4rem 0 2rem;
+  border-top: 1px solid var(--border);
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr repeat(3, 1fr);
+  gap: 3rem;
+  margin-bottom: 3rem;
+}
+
+.footer-brand p {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  margin-top: 1rem;
+  max-width: 300px;
+}
+
+.footer-col h4 {
+  font-size: 0.85rem;
+  color: var(--mint);
+  margin-bottom: 1rem;
+  letter-spacing: 0.1em;
+}
+
+.footer-col a {
+  display: block;
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 0.9rem;
+  margin-bottom: 0.5rem;
+  transition: color 0.3s;
+}
+
+.footer-col a:hover { color: var(--mint); }
+
+.footer-bottom {
+  text-align: center;
+  padding-top: 2rem;
+  border-top: 1px solid var(--border);
+}
+
+.footer-bottom p {
+  color: var(--text-dim);
+  font-size: 0.85rem;
+}
+
+.footer-bottom a { color: var(--mint); text-decoration: none; }
+
+.footer-badges {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: center;
+  margin-top: 1rem;
+}
+
+.footer-badge {
+  padding: 0.3rem 0.7rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  color: var(--text-muted);
+}
+
+/* ═══════════════════════════════════════
+   RESPONSIVE
+   ═══════════════════════════════════════ */
+@media (max-width: 900px) {
+  .hero-content {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+  
+  .hero-text { max-width: 100%; }
+  .hero-sub { margin: 0 auto 2rem; }
+  .hero-btns { justify-content: center; }
+  .hero-visual { margin-top: 3rem; }
+  
+  .nav-links { display: none; }
+  
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .hero-card-stack { transform: scale(0.8); }
+  .footer-grid { grid-template-columns: 1fr; text-align: center; }
+  .demo-grid { grid-template-columns: 1fr; }
+}
+
+/* ═══════════════════════════════════════
+   ANIMATIONS
+   ═══════════════════════════════════════ */
+@media (prefers-reduced-motion: no-preference) {
+  .feature-card, .demo-card, .principle {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeInUp 0.6s ease forwards;
+  }
+  
+  @keyframes fadeInUp {
+    to { opacity: 1; transform: translateY(0); }
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="nav-content">
+    <a href="#" class="nav-logo">
+      <span class="nav-logo-icon">🌐</span>
+      <span class="nav-logo-text">BABEL'ZWANZE</span>
+    </a>
+    
+    <div class="nav-links">
+      <a href="#features">Fonctionnalités</a>
+      <a href="#demos">Démos</a>
+      <a href="#principles">Principes</a>
+      <a href="https://github.com/ouaisfieu" target="_blank">GitHub</a>
+    </div>
+    
+    <a href="#cta" class="nav-cta">Télécharger</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-text">
+        <div class="hero-badge">
+          <span class="dot"></span>
+          <span>Open Source • Offline-First • Low-Tech</span>
+        </div>
+        
+        <h1 class="hero-title">
+          <span class="line1">Réappropriez-vous</span>
+          <span class="line2">le numérique</span>
+        </h1>
+        
+        <p class="hero-sub">
+          Kit d'inclusion numérique libre et gratuit. Fonctionne hors-ligne, sur vieux PC, et peut être imprimé. Conçu pour ceux que le numérique a laissés derrière.
+        </p>
+        
+        <div class="hero-btns">
+          <a href="#demos" class="btn btn-primary">🚀 Explorer les démos</a>
+          <a href="#cta" class="btn btn-outline">📥 Télécharger</a>
+        </div>
+      </div>
+      
+      <div class="hero-visual">
+        <div class="hero-card-stack">
+          <div class="hero-card">
+            <span class="card-tag">GUIDE PRATIQUE</span>
+            <h3 class="card-title">Email sécurisé</h3>
+            <p class="card-desc">Créer et utiliser ProtonMail ou Tutanota pour protéger sa vie privée.</p>
+          </div>
+          <div class="hero-card">
+            <span class="card-tag">GUIDE PRATIQUE</span>
+            <h3 class="card-title">Mots de passe</h3>
+            <p class="card-desc">Gérer ses mots de passe avec KeePassXC.</p>
+          </div>
+          <div class="hero-card">
+            <span class="card-tag">GUIDE PRATIQUE</span>
+            <h3 class="card-title">Linux Mint</h3>
+            <p class="card-desc">Redonner vie à un vieux PC.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features" id="features">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label">POURQUOI BABEL'ZWANZE</div>
+      <h2 class="section-title">Inclusion numérique <span>sans compromis</span></h2>
+    </div>
+    
+    <div class="features-grid">
+      <div class="feature-card" style="animation-delay: 0.1s">
+        <div class="feature-icon">📴</div>
+        <h3>100% Offline</h3>
+        <p>Tout fonctionne sans connexion internet. Téléchargez une fois, utilisez partout.</p>
+      </div>
+      
+      <div class="feature-card" style="animation-delay: 0.2s">
+        <div class="feature-icon">🖥️</div>
+        <h3>Low-Tech</h3>
+        <p>Conçu pour les PC de 2010 avec 2Go de RAM. Pas besoin du dernier MacBook.</p>
+      </div>
+      
+      <div class="feature-card" style="animation-delay: 0.3s">
+        <div class="feature-icon">🖨️</div>
+        <h3>Imprimable</h3>
+        <p>Chaque guide a une version PDF. L'inclusion numérique ne devrait pas exiger le numérique.</p>
+      </div>
+      
+      <div class="feature-card" style="animation-delay: 0.4s">
+        <div class="feature-icon">🔓</div>
+        <h3>100% Libre</h3>
+        <p>Code source ouvert. Copiez, modifiez, redistribuez. Aucune restriction.</p>
+      </div>
+      
+      <div class="feature-card" style="animation-delay: 0.5s">
+        <div class="feature-icon">🎯</div>
+        <h3>Pratique</h3>
+        <p>Pas de théorie abstraite. Des guides étape par étape pour des outils concrets.</p>
+      </div>
+      
+      <div class="feature-card" style="animation-delay: 0.6s">
+        <div class="feature-icon">🤝</div>
+        <h3>Collaboratif</h3>
+        <p>La Méthode 642 : apprenez en créant ensemble, à votre rythme.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="stats">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat-item">
+        <div class="stat-value">16+</div>
+        <div class="stat-label">Guides pratiques</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value">0</div>
+        <div class="stat-label">Frameworks</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value">100%</div>
+        <div class="stat-label">Open Source</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value">∞</div>
+        <div class="stat-label">Offline</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value">0€</div>
+        <div class="stat-label">Coût</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DEMOS -->
+<section class="demos" id="demos">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label">EXPLORER LE PROJET</div>
+      <h2 class="section-title">Démos <span>interactives</span></h2>
+    </div>
+    
+    <div class="demo-grid">
+      <div class="demo-card" style="animation-delay: 0.1s">
+        <div class="demo-preview">🌐</div>
+        <div class="demo-content">
+          <span class="demo-tag main">SITE PRINCIPAL</span>
+          <h3>Babel'Zwanze Ultimate</h3>
+          <p>Le site complet avec catalogue d'outils, Méthode 642, et proposition de partenariat.</p>
+          <a href="babelzwanze-ultimate.html" class="demo-link">Voir la démo →</a>
+        </div>
+      </div>
+      
+      <div class="demo-card" style="animation-delay: 0.2s">
+        <div class="demo-preview">🚀</div>
+        <div class="demo-content">
+          <span class="demo-tag ai">SHOWCASE IA</span>
+          <h3>Claude Unleashed</h3>
+          <p>Démonstration technique : particles, 3D, audio, animations, tout ce que l'IA sait faire.</p>
+          <a href="claude-unleashed-demo.html" class="demo-link">Voir la démo →</a>
+        </div>
+      </div>
+      
+      <div class="demo-card" style="animation-delay: 0.3s">
+        <div class="demo-preview">📋</div>
+        <div class="demo-content">
+          <span class="demo-tag docs">TRANSPARENCE</span>
+          <h3>Autocritique</h3>
+          <p>Le projet qui se regarde en face. Ce qui marche, ce qui doit être amélioré, roadmap.</p>
+          <a href="autocritique-babelzwanze.html" class="demo-link">Voir le document →</a>
+        </div>
+      </div>
+      
+      <div class="demo-card" style="animation-delay: 0.4s">
+        <div class="demo-preview">📧</div>
+        <div class="demo-content">
+          <span class="demo-tag method">PARTENARIATS</span>
+          <h3>Mails de contact</h3>
+          <p>Templates de mails pour Babel'zin, Informaticien Public, et autres partenaires potentiels.</p>
+          <a href="mails-partenariat-babelzwanze.html" class="demo-link">Voir les templates →</a>
+        </div>
+      </div>
+      
+      <div class="demo-card" style="animation-delay: 0.5s">
+        <div class="demo-preview">💰</div>
+        <div class="demo-content">
+          <span class="demo-tag docs">FINANCEMENT</span>
+          <h3>Dossier NLnet</h3>
+          <p>Application complète pour le NGI0 Commons Fund. Budget, description, tout est prêt.</p>
+          <a href="dossier-nlnet-babelzwanze.html" class="demo-link">Voir le dossier →</a>
+        </div>
+      </div>
+      
+      <div class="demo-card" style="animation-delay: 0.6s">
+        <div class="demo-preview">🏠</div>
+        <div class="demo-content">
+          <span class="demo-tag main">CCPLC</span>
+          <h3>Projet parent</h3>
+          <p>Le contexte global : CCPLC, la structure derrière Babel'Zwanze.</p>
+          <a href="https://ouaisfieu.github.io/ccplc/" target="_blank" class="demo-link">Voir le site →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRINCIPLES -->
+<section class="principles" id="principles">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label">NOS ENGAGEMENTS</div>
+      <h2 class="section-title">Principes <span>fondateurs</span></h2>
+    </div>
+    
+    <div class="principles-grid">
+      <div class="principle" style="animation-delay: 0.1s">
+        <div class="principle-icon">🔓</div>
+        <h4>Libre</h4>
+        <p>Tout est open source</p>
+      </div>
+      <div class="principle" style="animation-delay: 0.15s">
+        <div class="principle-icon">📴</div>
+        <h4>Offline-first</h4>
+        <p>Pas besoin d'internet</p>
+      </div>
+      <div class="principle" style="animation-delay: 0.2s">
+        <div class="principle-icon">🖨️</div>
+        <h4>Imprimable</h4>
+        <p>Version papier dispo</p>
+      </div>
+      <div class="principle" style="animation-delay: 0.25s">
+        <div class="principle-icon">♻️</div>
+        <h4>Low-tech</h4>
+        <p>Tourne sur vieux PC</p>
+      </div>
+      <div class="principle" style="animation-delay: 0.3s">
+        <div class="principle-icon">🎓</div>
+        <h4>Autonomisant</h4>
+        <p>Rendre indépendant</p>
+      </div>
+      <div class="principle" style="animation-delay: 0.35s">
+        <div class="principle-icon">🔍</div>
+        <h4>Transparent</h4>
+        <p>IA assumée, #àValider</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta" id="cta">
+  <div class="container">
+    <div class="cta-box">
+      <h2>Prêt à commencer ?</h2>
+      <p>Téléchargez le kit complet, explorez les ressources, ou contribuez au projet. Tout est libre et gratuit.</p>
+      <div class="cta-btns">
+        <a href="#" class="btn btn-primary">📥 Kit complet (~50Mo)</a>
+        <a href="https://github.com/ouaisfieu" target="_blank" class="btn btn-outline">💻 Code source</a>
+        <a href="mailto:ccplc.contact@proton.me" class="btn btn-outline">📧 Contact</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#" class="nav-logo">
+          <span class="nav-logo-icon">🌐</span>
+          <span class="nav-logo-text">BABEL'ZWANZE</span>
+        </a>
+        <p>Kit d'inclusion numérique open source. Se réapproprier le numérique de A à Z.</p>
+      </div>
+      
+      <div class="footer-col">
+        <h4>PROJET</h4>
+        <a href="#features">Fonctionnalités</a>
+        <a href="#demos">Démos</a>
+        <a href="#principles">Principes</a>
+        <a href="autocritique-babelzwanze.html">Autocritique</a>
+      </div>
+      
+      <div class="footer-col">
+        <h4>RESSOURCES</h4>
+        <a href="https://github.com/ouaisfieu" target="_blank">GitHub</a>
+        <a href="https://framasoft.org" target="_blank">Framasoft</a>
+        <a href="https://ladigitale.dev" target="_blank">La Digitale</a>
+        <a href="https://123digit.be" target="_blank">123digit</a>
+      </div>
+      
+      <div class="footer-col">
+        <h4>CONTACT</h4>
+        <a href="mailto:ccplc.contact@proton.me">ccplc.contact@proton.me</a>
+        <a href="https://ouaisfieu.github.io/ccplc/" target="_blank">CCPLC</a>
+      </div>
+    </div>
+    
+    <div class="footer-bottom">
+      <p>
+        Fait avec 💚 par <a href="https://ouaisfieu.github.io/ccplc/">CCPLC</a> × <a href="https://anthropic.com">Claude</a><br>
+        <small>Code source libre • Copyleft 🄯 2026 • Aucun cookie traceur</small>
+      </p>
+      <div class="footer-badges">
+        <span class="footer-badge">HTML</span>
+        <span class="footer-badge">CSS</span>
+        <span class="footer-badge">JS</span>
+        <span class="footer-badge">Open Source</span>
+        <span class="footer-badge">NGI Zero</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Nav scroll effect
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 50);
+});
+
+// Intersection observer for animations
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.style.animationPlayState = 'running';
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.feature-card, .demo-card, .principle').forEach(el => {
+  el.style.animationPlayState = 'paused';
+  observer.observe(el);
+});
+
+// Smooth scroll
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+  anchor.addEventListener('click', function(e) {
+    e.preventDefault();
+    const target = document.querySelector(this.getAttribute('href'));
+    if (target) {
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+});
+
+console.log(`
+╔═══════════════════════════════════════════════════════════╗
+║                                                           ║
+║   🌐 BABEL'ZWANZE — Digital Inclusion Toolkit             ║
+║                                                           ║
+║   Open Source • Offline-First • Low-Tech                  ║
+║                                                           ║
+║   https://github.com/ouaisfieu                            ║
+║   ccplc.contact@proton.me                                 ║
+║                                                           ║
+║   Made with 💚 by CCPLC × Claude                          ║
+║                                                           ║
+╚═══════════════════════════════════════════════════════════╝
+`);
+</script>
+
+</body>
+</html>
